@@ -1,0 +1,137 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-10-30 18:49:03.998582",
+  "name": "Pending Verification",
+  "style": "Warning",
+  "workflow_state_name": "Pending Verification"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-10-30 18:49:04.061846",
+  "name": "Pending Approval",
+  "style": "Primary",
+  "workflow_state_name": "Pending Approval"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "question-sign",
+  "modified": "2026-01-16 16:39:48.857889",
+  "name": "Pending",
+  "style": "",
+  "workflow_state_name": "Pending"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "ok-sign",
+  "modified": "2026-01-16 16:39:48.871815",
+  "name": "Approved",
+  "style": "Success",
+  "workflow_state_name": "Approved"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-05-26 17:25:11.519624",
+  "name": "Approved by Supervisor",
+  "style": "",
+  "workflow_state_name": "Approved by Supervisor"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-06-16 22:03:00.868158",
+  "name": "Approved by Technical Production Coordinator",
+  "style": "",
+  "workflow_state_name": "Approved by Technical Production Coordinator"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-06-17 20:38:17.523590",
+  "name": "Approved by Gardener",
+  "style": "",
+  "workflow_state_name": "Approved by Gardener"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-06-17 18:11:20.767641",
+  "name": "Approved by Quality Checks",
+  "style": "",
+  "workflow_state_name": "Approved by Quality Checks"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-06-17 18:41:40.517496",
+  "name": "Approved by Warehouse Supervisor",
+  "style": "",
+  "workflow_state_name": "Approved by Warehouse Supervisor"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-06-17 15:08:20.809664",
+  "name": "Approved by Lab Technicians",
+  "style": "",
+  "workflow_state_name": "Approved by Lab Technicians"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-06-16 22:04:25.210537",
+  "name": "Approved by Production Manager",
+  "style": "",
+  "workflow_state_name": "Approved by Production Manager"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-06-17 14:28:47.470438",
+  "name": "Approved by Operation Manager",
+  "style": "",
+  "workflow_state_name": "Approved by Operation Manager"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "remove",
+  "modified": "2026-01-16 16:39:48.880696",
+  "name": "Rejected",
+  "style": "Danger",
+  "workflow_state_name": "Rejected"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-05-26 17:24:26.692759",
+  "name": "Approved by Operator",
+  "style": "",
+  "workflow_state_name": "Approved by Operator"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-05-26 16:33:54.796737",
+  "name": "Draft",
+  "style": "",
+  "workflow_state_name": "Draft"
+ }
+]

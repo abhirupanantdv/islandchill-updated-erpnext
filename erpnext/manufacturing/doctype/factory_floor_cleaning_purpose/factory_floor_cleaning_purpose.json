@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "field:cleaning_purpose",
+ "autoname": "FFCP-.YYYY.-.#####",
  "creation": "2026-06-08 19:06:00.883068",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -15,8 +15,7 @@
   {
    "fieldname": "cleaning_purpose",
    "fieldtype": "Data",
-   "label": "Cleaning Purpose",
-   "unique": 1
+   "label": "Cleaning Purpose"
   },
   {
    "fieldname": "section_break_lmqk",
@@ -43,11 +42,11 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-10-28 21:41:56.804160",
- "modified_by": "Administrator",
+ "modified": "2026-10-29 23:20:19.615788",
+ "modified_by": "dipankar.s@anantdv.com",
  "module": "Manufacturing",
  "name": "Factory Floor Cleaning Purpose",
- "naming_rule": "By fieldname",
+ "naming_rule": "Expression",
  "owner": "Administrator",
  "permissions": [
   {

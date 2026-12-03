@@ -1,0 +1,112 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Customer",
+  "enabled": 1,
+  "modified": "2026-04-24 00:58:45.046676",
+  "module": null,
+  "name": "Child table Coloum",
+  "script": "frappe.ui.form.on('Customer', {\n    refresh: function(frm) {\n        colour_certification_rows(frm);\n    }\n});\n\nvar colour_certification_rows = function(frm) {\n    let today = frappe.datetime.get_today();\n    \n    frm.fields_dict['custom_certification_details'].$wrapper.find('.grid-body .rows .grid-row').each(function(i, item) {\n        // Fetch row data using the 'data-name' attributew\n        let row_name = $(item).attr('data-name');\n        let row_data = frappe.get_doc(\"Certification Details\", row_name);\n        \n        if (row_data && row_data.expiry_date < today) {\n            $(item).find('.grid-static-col').css({'color': '#ff4d4d', 'font-weight': 'bold'});\n            // Apply red background to static columns in the row\n            // $(item).find('.grid-static-col').css({'background-color': '#ff4d4d'}); \n        } else {\n            $(item).find('.grid-static-col').css({'color': '#70db70', 'font-weight': 'bold'});\n            // Reset to default if it matches today\n            // $(item).find('.grid-static-col').css({'background-color': '#70db70'});\n        }\n    });\n};\n\n\nfrappe.ui.form.on('Certification Details', {\n\tview:function(frm,cdt,cdn) {\n\t\t// your code here\n\t\tconsole.log(\"triggerw\");\n\t\t\n\t\tlet base_url = window.location.origin;\n\t\tlet file_url = \"\";\n\t\tconsole.log(cur_frm.doc.name)\n\t\tconsole.log(base_url)\n\t\tif(cur_frm.doc.name === \"Bruce Apana\"){\n\t\t    let file_url = base_url + \"/files/Bruce%20Apana.png\";\n\t\t    window.open(file_url, '_blank');\n\t\t}\n\t\telse if (cur_frm.doc.name === \"Teddy Tasion\"){\n\t\t    let file_url = base_url + \"/files/Teddy%20Taison.png\";\n\t\t    window.open(file_url, '_blank');\n\t\t}\n\t\telse if (cur_frm.doc.name === \"Karo Gamoga\"){\n\t\t    let file_url = base_url + \"/files/Karo%20Gamoga.png\";\n\t\t    window.open(file_url, '_blank');\n\t\t}\n\t\telse{\n\t\t    let file_url = base_url ;\n\t\t    window.open(file_url, '_blank');\n\t\t}\n        console.log(file_url)\n            \n        \n\t\t\n\t}\n});",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Stock Settings",
+  "enabled": 1,
+  "modified": "2026-05-19 21:11:10.145216",
+  "module": "Bulk Transaction",
+  "name": "Stock Settings - Low Stock Button",
+  "script": "frappe.ui.form.on('Stock Settings', {\r\n    refresh: function(frm) {\r\n\r\n        frm.add_custom_button(__('Send Low Stock Alert'), function() {\r\n\r\n            frappe.confirm(\r\n                'Alert',\r\n                \r\n                function() {\r\n\r\n                    frappe.call({\r\n                        method: \"send_low_stock_alert\",\r\n                        freeze: true,\r\n                        freeze_message: \"Email Sending\",\r\n\r\n                        callback: function(r) {\r\n\r\n                            frappe.msgprint({\r\n                                title: 'Success',\r\n                                message: r.message || 'Email Sent',\r\n                                indicator: 'green'\r\n                            });\r\n\r\n                        }\r\n                    });\r\n\r\n                }\r\n            );\r\n\r\n        }, __('Actions'));\r\n\r\n    }\r\n});",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Daily Preventative Maintenance Schedule",
+  "enabled": 1,
+  "modified": "2026-05-29 03:44:03.872244",
+  "module": null,
+  "name": "CSD/RTD Filler for Bottling Line",
+  "script": "frappe.ui.form.on('Daily Preventative Maintenance Schedule', {\r\n    \r\n    // 1. Filter Equipment dropdown based on selected Area\r\n    area: function(frm) {\r\n        frm.set_value('equipment', '');\r\n        frm.set_query('equipment', function() {\r\n            return {\r\n                filters: {\r\n                    area: frm.doc.area\r\n                }\r\n            };\r\n        });\r\n    },\r\n\r\n    // 2. Auto-populate table when Equipment is selected\r\n    equipment: function(frm) {\r\n        if (!frm.doc.equipment || !frm.doc.area) return;\r\n\r\n        // Clear the CORRECT table fieldname\r\n        frm.clear_table('maintenance_details');\r\n        frm.refresh_field('maintenance_details');\r\n        \r\n        frappe.call({\r\n            method: 'frappe.client.get_list',\r\n            args: {\r\n                doctype: 'Maintenance Checklist Master',\r\n                filters: {\r\n                    area: frm.doc.area,\r\n                    name: frm.doc.equipment // Linking the Equipment field to the Master Document Name\r\n                },\r\n                fields: ['name'],\r\n                limit: 1\r\n            },\r\n            callback: function(r) {\r\n                if (r.message && r.message.length > 0) {\r\n                    \r\n                    frappe.call({\r\n                        method: 'frappe.client.get',\r\n                        args: {\r\n                            doctype: 'Maintenance Checklist Master',\r\n                            name: r.message[0].name\r\n                        },\r\n                        callback: function(res) {\r\n                            \r\n                            // We pull from 'checklist_items' (the master's table)\r\n                            if (res.message && res.message.checklist_items) {\r\n                                res.message.checklist_items.forEach(function(item) {\r\n                                    \r\n                                    // We push to 'maintenance_details' (the schedule's table)\r\n                                    let row = frm.add_child('maintenance_details');\r\n                                    row.description = item.description;\r\n                                    row.standard_time_mins = item.standard_time_mins;\r\n                                    \r\n                                });\r\n                                // Refresh the table so the new rows appear on screen\r\n                                frm.refresh_field('maintenance_details');\r\n                            } else {\r\n                                frappe.msgprint(__('The Master checklist for this equipment is empty.'));\r\n                            }\r\n                        }\r\n                    });\r\n                } else {\r\n                    frappe.msgprint(__('No Master Checklist found for this Area and Equipment.'));\r\n                }\r\n            }\r\n        });\r\n    }\r\n});",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Preventative maintenance schedule test",
+  "enabled": 1,
+  "modified": "2026-05-29 03:23:29.997574",
+  "module": null,
+  "name": "test",
+  "script": "frappe.ui.form.on('Daily Preventative Maintenance Schedule', {\r\n\r\n    // Filter Equipment based on Area\r\n    area: function(frm) {\r\n        frm.set_value('equipment', '');\r\n        frm.set_query('equipment', function() {\r\n            return {\r\n                filters: {\r\n                    area: frm.doc.area\r\n                }\r\n            };\r\n        });\r\n    },\r\n\r\n    // Auto-populate child table from Maintenance Checklist Master\r\n    equipment: function(frm) {\r\n        if (!frm.doc.equipment || !frm.doc.area) return;\r\n\r\n        frm.clear_table('checklist_items');\r\n        frm.refresh_field('checklist_items');\r\n\r\n        frappe.call({\r\n            method: 'frappe.client.get_list',\r\n            args: {\r\n                doctype: 'Maintenance Checklist Master',\r\n                filters: {\r\n                    area: frm.doc.area,\r\n                    equipment: frm.doc.equipment\r\n                },\r\n                fields: ['name'],\r\n                limit: 1\r\n            },\r\n            callback: function(r) {\r\n                if (r.message && r.message.length > 0) {\r\n                    frappe.call({\r\n                        method: 'frappe.client.get',\r\n                        args: {\r\n                            doctype: 'Maintenance Checklist Master',\r\n                            name: r.message[0].name\r\n                        },\r\n                        callback: function(res) {\r\n                            if (res.message && res.message.checklist_items) {\r\n                                res.message.checklist_items.forEach(function(item) {\r\n                                    let row = frm.add_child('checklist_items');\r\n                                    row.description = item.description;\r\n                                    row.standard_time_mins = item.standard_time_mins;\r\n                                    row.date = frappe.datetime.get_today();\r\n                                });\r\n                                frm.refresh_field('checklist_items');\r\n                            } else {\r\n                                frappe.msgprint(__('No checklist items found in the Master for this Equipment.'));\r\n                            }\r\n                        }\r\n                    });\r\n                } else {\r\n                    frappe.msgprint(__('No Maintenance Checklist Master found for this Area + Equipment.'));\r\n                }\r\n            }\r\n        });\r\n\r\n        // Filter Description dropdown in child rows\r\nfrm.set_query('description', 'checklist_items', function() {\r\n    return {\r\n        query: 'frappe.client.search_link',\r\n        filters: {\r\n            doctype: 'Maintenance Checklist Item',\r\n            parent: frappe.db.get_value(\r\n                'Maintenance Checklist Master',\r\n                { area: frm.doc.area, equipment: frm.doc.equipment },\r\n                'name'\r\n            )\r\n        }\r\n    };\r\n});\r\n    }\r\n});\r\n\r\n// Auto-fill Standard Time when Description changed manually in a row\r\nfrappe.ui.form.on('Daily PM Schedule Item', {\r\n    description: function(frm, cdt, cdn) {\r\n        let row = locals[cdt][cdn];\r\n        if (row.description) {\r\n            frappe.db.get_value(\r\n                'Maintenance Checklist Item',\r\n                row.description,\r\n                'standard_time_mins',\r\n                function(value) {\r\n                    frappe.model.set_value(cdt, cdn, 'standard_time_mins', value.standard_time_mins);\r\n                }\r\n            );\r\n        }\r\n    }\r\n});",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Daily Preventative Maintenance Schedule Test new",
+  "enabled": 0,
+  "modified": "2026-06-01 19:35:42.343183",
+  "module": null,
+  "name": "Daily Preventative Maintenance Schedule Test new",
+  "script": "frappe.ui.form.on('Daily Preventative Maintenance Schedule', {\r\n    \r\n    // 1. Filter Equipment dropdown based on selected Area\r\n    area: function(frm) {\r\n        frm.set_value('equipment', '');\r\n        frm.set_query('equipment', function() {\r\n            return {\r\n                filters: {\r\n                    area: frm.doc.area\r\n                }\r\n            };\r\n        });\r\n    },\r\n\r\n    // 2. Auto-populate table when Equipment is selected\r\n    equipment: function(frm) {\r\n        if (!frm.doc.equipment || !frm.doc.area) return;\r\n\r\n        // Clear the CORRECT table fieldname\r\n        frm.clear_table('maintenance_details');\r\n        frm.refresh_field('maintenance_details');\r\n        \r\n        frappe.call({\r\n            method: 'frappe.client.get_list',\r\n            args: {\r\n                doctype: 'Maintenance Checklist Master',\r\n                filters: {\r\n                    area: frm.doc.area,\r\n                    name: frm.doc.equipment // Linking the Equipment field to the Master Document Name\r\n                },\r\n                fields: ['name'],\r\n                limit: 1\r\n            },\r\n            callback: function(r) {\r\n                if (r.message && r.message.length > 0) {\r\n                    \r\n                    frappe.call({\r\n                        method: 'frappe.client.get',\r\n                        args: {\r\n                            doctype: 'Maintenance Checklist Master',\r\n                            name: r.message[0].name\r\n                        },\r\n                        callback: function(res) {\r\n                            \r\n                            // We pull from 'checklist_items' (the master's table)\r\n                            if (res.message && res.message.checklist_items) {\r\n                                res.message.checklist_items.forEach(function(item) {\r\n                                    \r\n                                    // We push to 'maintenance_details' (the schedule's table)\r\n                                    let row = frm.add_child('maintenance_details');\r\n                                    row.description = item.description;\r\n                                    row.standard_time_mins = item.standard_time_mins;\r\n                                    \r\n                                });\r\n                                // Refresh the table so the new rows appear on screen\r\n                                frm.refresh_field('maintenance_details');\r\n                            } else {\r\n                                frappe.msgprint(__('The Master checklist for this equipment is empty.'));\r\n                            }\r\n                        }\r\n                    });\r\n                } else {\r\n                    frappe.msgprint(__('No Master Checklist found for this Area and Equipment.'));\r\n                }\r\n            }\r\n        });\r\n    }\r\n});",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Gold Stone Rum and Cola",
+  "enabled": 1,
+  "modified": "2026-07-15 18:29:57.916632",
+  "module": "Manufacturing",
+  "name": "Auto Add Standard Form 35 Items",
+  "script": "frappe.ui.form.on(\"Gold Stone Rum and Cola\", {\r\n    refresh(frm) {\r\n        if (frm.is_new() && !frm.doc.ingredients.length) {\r\n\r\n            const items = [\r\n                \"ETHANOL\",\r\n                \"RUM FLAVOUR\",\r\n                \"LEMON FLAVOUR\",\r\n                \"COLA FLAVOUR\",\r\n                \"COLA ACIDULANT\",\r\n                \"AGED FLAVOUR\",\r\n                \"SODIUM BENZOATE\"\r\n            ];\r\n\r\n            items.forEach(item_name => {\r\n                let row = frm.add_child(\"ingredients\");\r\n                row.item = item_name;\r\n            });\r\n\r\n            frm.refresh_field(\"ingredients\");\r\n        }\r\n    }\r\n});",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Chemical Test",
+  "enabled": 1,
+  "modified": "2026-09-14 16:16:26.027356",
+  "module": null,
+  "name": "Create three rows for a new Chemical Test",
+  "script": "frappe.ui.form.on('Chemical Test', {\r\n    refresh(frm) {\r\n        if (frm.is_new() && !frm.doc.sanitation_cip_checks?.length) {\r\n            for (let i = 1; i <= 3; i++) {\r\n                let row = frm.add_child('sanitation_and_cip_check');\r\n                row.check_no = i;\r\n            }\r\n\r\n            frm.refresh_field('sanitation_and_cip_check');\r\n        }\r\n    }\r\n});",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Chemical Test",
+  "enabled": 1,
+  "modified": "2026-09-15 16:14:48.552049",
+  "module": null,
+  "name": "Create 2 rows for Product Water - PET/BIB",
+  "script": "frappe.ui.form.on('Chemical Test', {\r\n    refresh(frm) {\r\n        if (frm.is_new() && !frm.doc.table_tncp?.length) {\r\n            for (let i = 1; i <= 2; i++) {\r\n                let row = frm.add_child('table_tncp');\r\n                row.check_no = i;\r\n            }\r\n\r\n            frm.refresh_field('table_tncp');\r\n        }\r\n    }\r\n});",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Chemical Test",
+  "enabled": 0,
+  "modified": "2026-09-15 16:27:36.332689",
+  "module": null,
+  "name": "Create 2 rows for Reagents & Instruments",
+  "script": "frappe.ui.form.on('Chemical Test', {\r\n    refresh(frm) {\r\n        if (frm.is_new() && !frm.doc.reagents?.length) {\r\n            for (let i = 1; i <= 2; i++) {\r\n                let row = frm.add_child('reagents');\r\n                row.check_no = i;\r\n            }\r\n\r\n            frm.refresh_field('reagents');\r\n        }\r\n    }\r\n});",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Autoclave Record",
+  "enabled": 1,
+  "modified": "2026-09-21 16:47:14.482195",
+  "module": null,
+  "name": "Auto calculate time",
+  "script": "frappe.ui.form.on(\"Autoclave Record\", {\r\n    time_in(frm) {\r\n        calculate_total_time(frm);\r\n    },\r\n\r\n    time_out(frm) {\r\n        calculate_total_time(frm);\r\n    }\r\n});\r\n\r\nfunction calculate_total_time(frm) {\r\n    if (!frm.doc.time_in || !frm.doc.time_out) {\r\n        frm.set_value(\"total_time\", 0);\r\n        return;\r\n    }\r\n\r\n    const timeToSeconds = (time) => {\r\n        const parts = time.split(\":\");\r\n\r\n        const hours = parseInt(parts[0] || 0);\r\n        const minutes = parseInt(parts[1] || 0);\r\n        const seconds = parseInt(parts[2] || 0);\r\n\r\n        return (hours * 3600) + (minutes * 60) + seconds;\r\n    };\r\n\r\n    const timeIn = timeToSeconds(frm.doc.time_in);\r\n    const timeOut = timeToSeconds(frm.doc.time_out);\r\n\r\n    let totalSeconds = timeOut - timeIn;\r\n\r\n    // Handle crossing midnight\r\n    // Example: 23:50 -> 00:20 = 30 minutes\r\n    if (totalSeconds < 0) {\r\n        totalSeconds += 24 * 60 * 60;\r\n    }\r\n\r\n    frm.set_value(\"total_time\", totalSeconds);\r\n}",
+  "view": "Form"
+ }
+]

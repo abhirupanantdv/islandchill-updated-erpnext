@@ -44,7 +44,8 @@
    "fieldname": "analyst",
    "fieldtype": "Link",
    "label": "Analyst",
-   "options": "Employee"
+   "options": "Employee",
+   "reqd": 1
   },
   {
    "fieldname": "column_break_ifiz",
